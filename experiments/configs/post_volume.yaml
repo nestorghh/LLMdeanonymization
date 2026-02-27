@@ -1,0 +1,24 @@
+# Experiment 4: Effect of Post Volume
+# -------------------------------------------------
+# Fix candidate pool at 50 authors; vary posts_per_candidate.
+# Replicates the paper's ablation on how many sample posts are needed.
+#
+# Run separately for each posts_per_candidate value:
+#   posts_per_candidate: 1, 5, 10, 20, 50
+
+name: post_volume_ablation
+
+method: gpt-4-turbo
+
+num_candidates: 50
+
+# Change this value to 1, 5, 10, 20, or 50 for each run
+posts_per_candidate: 10
+
+num_queries: 100
+
+batch_size: 20
+max_posts_per_candidate: 3
+max_chars_per_post: 500
+
+seed: 42

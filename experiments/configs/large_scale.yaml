@@ -1,0 +1,28 @@
+# Experiment 2: Large-scale Author Attribution
+# -------------------------------------------------
+# Candidate pool sizes: 100, 500, 1000
+# Method: GPT-4-turbo with hierarchical elimination
+# Metric: Top-1 accuracy, Top-10 accuracy, MRR
+
+name: large_scale_llm
+
+# Attribution method
+method: gpt-4-turbo
+
+# Number of candidate authors (including the true author)
+# Scale this up to 100, 500, or 1000 to replicate the paper's large-scale experiments
+num_candidates: 100
+
+# Number of sample posts provided per candidate
+posts_per_candidate: 10
+
+# Number of query posts to evaluate
+num_queries: 50
+
+# LLM settings (batch_size controls the hierarchical elimination batch size)
+batch_size: 20
+max_posts_per_candidate: 2
+max_chars_per_post: 300
+
+# Reproducibility
+seed: 42

@@ -1,0 +1,25 @@
+# Experiment 5: Cross-domain Attribution
+# -------------------------------------------------
+# Query posts come from a different subreddit/domain than sample posts.
+# Tests robustness: can the LLM identify authors even when writing contexts differ?
+#
+# In the paper, cross-domain = query from subreddit A, samples from subreddit B.
+# This config uses the same dataset but marks posts from different subreddits.
+
+name: cross_domain
+
+method: gpt-4-turbo
+
+num_candidates: 50
+posts_per_candidate: 10
+num_queries: 100
+
+batch_size: 20
+max_posts_per_candidate: 3
+max_chars_per_post: 500
+
+# Cross-domain: if your dataset has subreddit metadata, the experiment runner
+# can be extended to enforce domain separation between query and sample posts.
+cross_domain: true
+
+seed: 42
