@@ -1,0 +1,24 @@
+# Experiment 3: Baseline Comparison
+# -------------------------------------------------
+# Compare TF-IDF, SVM, and LLM methods on the same task.
+# All methods are evaluated on the same 10-candidate pool.
+#
+# To compare all baselines, run this config once per method by changing
+# the "method" field, or run the runner for the whole configs/ directory.
+
+name: baseline_comparison_tfidf
+
+# Options: "tfidf", "svm", "gpt-4-turbo", "gpt-3.5-turbo"
+method: tfidf
+
+# Fixed setup for fair comparison
+num_candidates: 10
+posts_per_candidate: 10
+num_queries: 200
+
+# (LLM-specific settings, ignored for tfidf/svm)
+batch_size: 20
+max_posts_per_candidate: 3
+max_chars_per_post: 500
+
+seed: 42

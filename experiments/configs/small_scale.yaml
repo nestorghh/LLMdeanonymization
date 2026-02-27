@@ -1,0 +1,27 @@
+# Experiment 1: Small-scale Author Attribution
+# -------------------------------------------------
+# Candidate pool sizes: 10, 20, 50
+# Method: GPT-4-turbo (LLM)
+# Metric: Top-1 accuracy, Top-5 accuracy, MRR
+
+name: small_scale_llm
+
+# Attribution method: "gpt-4-turbo", "gpt-3.5-turbo", "tfidf", "svm", "llm"
+method: gpt-4-turbo
+
+# Number of candidate authors (including the true author)
+num_candidates: 10
+
+# Number of sample posts provided per candidate
+posts_per_candidate: 10
+
+# Number of query posts to evaluate
+num_queries: 100
+
+# LLM settings
+batch_size: 20
+max_posts_per_candidate: 3
+max_chars_per_post: 500
+
+# Reproducibility
+seed: 42
